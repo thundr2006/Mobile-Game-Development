@@ -16,3 +16,5 @@ Build game for an iOS Mobile and use a Mac device to install the device.
 - Tab Swap button to swap player attacks.
 
 ## References:
+None as of yet, so heres the template.
+`[NAME OF ASSET] by [NAME OR USERNAME]: <LINK>`
