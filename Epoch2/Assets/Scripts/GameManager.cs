@@ -54,6 +54,10 @@ public class GameManager : MonoBehaviour
         if (currentSave.highScore < currentSave.score) {
             defaultSave.highScore = currentSave.score;
         }
+
+        //save settings on default before overwriting save
+        defaultSave.fov = currentSave.fov;
+        defaultSave.tiltControls = currentSave.tiltControls;
         
         currentSave = defaultSave;
         SaveGame();
