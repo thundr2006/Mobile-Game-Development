@@ -12,8 +12,8 @@ public class Entity : MonoBehaviour
         health= health < 0 ? 0 : health; //Forces health to be greater than 0.
     }
 
-    void FixedUpdate() {
-        if (Player.Singleton && canLockOn) {
+    protected virtual void FixedUpdate() {
+        if (Player.Singleton!=null && canLockOn) {
             Player.Singleton.TryLockOn(this);
         }
     }

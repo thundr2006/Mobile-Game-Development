@@ -13,9 +13,10 @@ public class LevelManager : MonoBehaviour
     }
 
     void Start() {
-        if (GameManager.Singleton.gameState == GameState.TitleScreen) {
-            GameManager.Singleton.gameState = GameState.Running;
+        if (!Player.Singleton) {
+            GameManager.Singleton.CreatePlayer(); // create a new player
         }
+        GameManager.Singleton.gameState = GameState.Running;
     }
 
     public void NextLevel() {

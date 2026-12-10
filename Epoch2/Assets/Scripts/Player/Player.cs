@@ -175,6 +175,7 @@ public class Player : MonoBehaviour
 
     public bool TryLockOn(Entity target) {
         Vector3 delta = target.transform.position-(transform.position+shipOffset+new Vector3(inputDirection.x*2f,0,0));
+        if (delta.z < 0) return false; // behind
         delta = new Vector3(delta.x*10,delta.y,delta.z); // transform delta X
 
         float SQRDistance = delta.sqrMagnitude;
@@ -184,7 +185,8 @@ public class Player : MonoBehaviour
             lockOnSQRDistance = SQRDistance;
             lockOnTarget = target;
             lockOnTime = Time.time;
-            lockOnTransform.position = target.transform.position+new Vector3(0,0,-0.3f);
+            Vector3 cameraDelta = target.transform.position-transform.position;
+            lockOnTransform.position = target.transform.position-(cameraDelta.normalized*0.6f);
             lockOnTransform.gameObject.SetActive(true);
             return true;
         }

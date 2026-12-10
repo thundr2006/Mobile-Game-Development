@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;
     public GameState gameState;
+    public GameObject playerPrefab;
     
     public SaveData currentSave;
     private SaveData defaultSave;
@@ -70,6 +71,10 @@ public class GameManager : MonoBehaviour
     public void CloseSettings() {
         settingsMenu.SetActive(false);
         SaveGame();
+    }
+
+    public void CreatePlayer() {
+        Instantiate(playerPrefab, new Vector3(0,0,0), Quaternion.identity);
     }
 
     public SaveData LoadGame() {

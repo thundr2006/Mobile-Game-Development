@@ -18,7 +18,7 @@ public class MenuScript : MonoBehaviour
     }
 
     public void Play() {
-        SceneManager.LoadScene("scenePlayer", LoadSceneMode.Single);
+        SceneManager.LoadScene("stage1-1", LoadSceneMode.Single);
         GameManager.Singleton.gameState = GameState.Running; 
     }
     public void Settings() {

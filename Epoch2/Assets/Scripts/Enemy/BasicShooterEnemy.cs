@@ -8,7 +8,9 @@ public class BasicShooterEnemy : Enemy
     private float nextAttackTime;
     public float cooldown;
 
-    void FixedUpdate() {
+    protected override void FixedUpdate() {
+        base.FixedUpdate();
+
         if (transform.position.z > 5) {
             transform.position += velocity * Time.fixedDeltaTime; 
         }

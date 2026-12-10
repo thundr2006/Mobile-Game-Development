@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: 6718f22468d692d47af55171b151b5f3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerPrefab: {fileID: 8653128436259252530, guid: dedd6e1af1bb3674e8d2a8220dd4d134, type: 3}
+  - settingsMenu: {instanceID: 0}
+  - tiltControlsImage: {instanceID: 0}
+  - fovInput: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

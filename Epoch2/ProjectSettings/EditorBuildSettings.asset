@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/sceneMenu.unity
     guid: 35c815c7b8b9caf44af2cf37d2e99e29
   - enabled: 1
-    path: Assets/Scenes/scenePlayer.unity
+    path: Assets/Scenes/stage1-1.unity
     guid: 588b62704727a934da98a5b02928a98e
   m_configObjects:
     com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 27753948e69ac1c48b2d9351edd0a395, type: 2}
