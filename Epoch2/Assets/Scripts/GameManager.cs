@@ -64,7 +64,7 @@ public class GameManager : MonoBehaviour
     }
 
     public void ToggleTiltControls() {
-        if (!GravitySensor.current) return;
+        if (GravitySensor.current == null) return;
         currentSave.tiltControls = !currentSave.tiltControls;
         tiltControlsImage.color = currentSave.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
         if (currentSave.tiltControls && !GravitySensor.current.enabled) {

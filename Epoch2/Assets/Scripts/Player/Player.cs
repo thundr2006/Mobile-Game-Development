@@ -126,7 +126,7 @@ public class Player : MonoBehaviour
     public IEnumerator VisualUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
         
-        if (GameManager.Singleton.currentSave.tiltControls==true && GravitySensor.current && GravitySensor.current.enabled) {
+        if (GameManager.Singleton.currentSave.tiltControls==true && GravitySensor.current!=null && GravitySensor.current.enabled) {
             inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().x,0);
         }
         
