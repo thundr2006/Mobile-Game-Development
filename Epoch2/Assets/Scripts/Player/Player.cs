@@ -214,7 +214,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (GameManager.Singleton.currentSave.tiltControls && GravitySensor.current && !GravitySensor.current.enabled) {
+        if (GameManager.Singleton.currentSave.tiltControls && GravitySensor.current!=null && !GravitySensor.current.enabled) {
             InputSystem.EnableDevice(GravitySensor.current);
         }
         cam.fieldOfView = GameManager.Singleton.currentSave.fov;
