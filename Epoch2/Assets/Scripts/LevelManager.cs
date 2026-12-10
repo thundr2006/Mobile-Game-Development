@@ -21,7 +21,7 @@ public class LevelManager : MonoBehaviour
 
     public void NextLevel() {
         if (nextLevel=="") {
-            MainMenu() // go to titlescreen
+            MainMenu(); // go to titlescreen
             return;
         };
         SceneManager.LoadScene(nextLevel, LoadSceneMode.Single);
