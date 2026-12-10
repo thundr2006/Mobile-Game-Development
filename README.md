@@ -1,6 +1,7 @@
 # Mobile-Game-Development
 
-### How to play:
+### Installation:
+Download zip of project.
 Build game for an iOS Mobile and use a Mac device to install the device.
 
 ### Menu Navigation
