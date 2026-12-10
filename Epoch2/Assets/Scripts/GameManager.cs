@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
         tiltControlsImage.color = currentSave.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
         if (currentSave.tiltControls && !GravitySensor.current.enabled) {
             InputSystem.EnableDevice(GravitySensor.current);
-        } elseif (GravitySensor.current.enabled) {
+        } else if (GravitySensor.current.enabled) {
             InputSystem.DisableDevice(GravitySensor.current);
         }
     }
