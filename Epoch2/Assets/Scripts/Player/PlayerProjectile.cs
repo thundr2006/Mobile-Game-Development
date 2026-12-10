@@ -21,7 +21,7 @@ public class PlayerProjectile : Entity
     public virtual void OnTriggerEnter(Collider other) {
         Entity entity = other.GetComponent<Entity>();
         if (!entity) return; //If it didnt collide with an entity.. return!
-        if (other.GetComponent<Player>()) return; //Collided with the player, return!
+        if (other.GetComponent<PlayerEntity>()) return; //Collided with the player, return!
         if (other.GetComponent<PlayerProjectile>()) return; //Collided with a player-made projectile, return!
 
         if (collidedEntities.Contains(entity)) return; //Already collided with!

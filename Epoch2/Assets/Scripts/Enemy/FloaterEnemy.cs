@@ -35,7 +35,7 @@ public class FloaterEnemy : Enemy
 
     bool TryShoot() {
         if (nextAttackTime > Time.time) return false;
-        Vector3 delta = (Player.Singleton.transform.position-transform.position);
+        Vector3 delta = (Player.Singleton.shipTransform.position-transform.position);
         if (delta.sqrMagnitude > attackRangeSQR) return false;
         
         nextAttackTime = Time.time + cooldown;

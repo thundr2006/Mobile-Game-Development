@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 5892211479845920917}
   - component: {fileID: 6061152343602767980}
   - component: {fileID: 756311044852357233}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PlayerRocket
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
