@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     private float offCooldown=0;
 
     private float visualSPF; // Seconds Per Frame... FPS reversed
+    private int swapRotation;
 
     private Vector2 inputDirection;
     public Transform shipTransform; // Transform of the visual ship.
@@ -96,6 +97,8 @@ public class Player : MonoBehaviour
 
     public void Swap() {
         currentAttackIndex++;
+        swapRotation++;
+        swapRotation%=2;
         currentAttackIndex%=attacks.Length;
     }
 
@@ -130,7 +133,7 @@ public class Player : MonoBehaviour
         shipTransform.localRotation = Quaternion.Slerp(shipTransform.localRotation, Quaternion.Euler(0,0,inputDirection.x*20),0.185f);
         shipTransform.localPosition = Vector3.Lerp(shipTransform.localPosition, shipOffset+new Vector3(inputDirection.x*0.9f,0,0),0.1f);
 
-        SwapButton.rotation = Quaternion.Slerp(SwapButton.rotation, Quaternion.Euler(0,0,180*currentAttackIndex),0.3f);
+        SwapButton.rotation = Quaternion.Slerp(SwapButton.rotation, Quaternion.Euler(0,0,180*swapRotation),0.3f);
 
         if ((lockOnTarget && !TryLockOn(lockOnTarget)) || Time.time - lockOnTime > 0.5f) {
             lockOnSQRDistance = Mathf.Infinity;
@@ -144,6 +147,7 @@ public class Player : MonoBehaviour
     }
 
     public void FixedUpdate() {
+        if (GameManager.Singleton.gameState != GameState.Running) return;
         for (int i = 0; i < attacks.Length; i++) {
             if (attacks[i].hitscanCharge!=attacks[i].hitscanMaxCharge && attacks[i].attackType==AttackType.Hitscan) { // regenerate charge for hitscan attacks
                 if (i==currentAttackIndex && shootHeldDown) continue; // if in use, dont regenerate..

@@ -14,7 +14,8 @@ public class PlayerProjectile : Entity
         Destroy(gameObject, destroyTimer);
     }
 
-    void FixedUpdate() {
+    protected override void FixedUpdate() {
+        if (GameManager.Singleton.gameState != GameState.Running) return;
         transform.rotation = Quaternion.LookRotation(velocity, transform.position-Player.Singleton.transform.position) * Quaternion.Euler(90,0,0);
         transform.position += velocity*Time.fixedDeltaTime;
     }

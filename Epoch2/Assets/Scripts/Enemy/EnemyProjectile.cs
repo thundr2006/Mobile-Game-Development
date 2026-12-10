@@ -10,7 +10,8 @@ public class EnemyProjectile : Entity
         Destroy(gameObject, destroyTimer);
     }
 
-    void FixedUpdate() {
+    protected override void FixedUpdate() {
+        base.FixedUpdate();
         transform.position += velocity*Time.fixedDeltaTime;
     }
     public virtual void OnTriggerEnter(Collider other) {
@@ -21,7 +22,6 @@ public class EnemyProjectile : Entity
         if (other.GetComponent<PlayerProjectile>()) return; //Collided with a player-made projectile, return because the PlayerProjectile handles this!
 
         //If the entity is not an enemy or a enemy-made projectile...
-        print("collided");
         entity.DealDamage(damage);
         Destroy(gameObject);
     }

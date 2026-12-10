@@ -26,7 +26,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
         if (currentSpawned.Count == spawnCap) return; // hit the spawn cap, return!
-        GameObject Enemy = Instantiate(spawnOrder[0], new Vector3(Random.Range(-2, 2),Random.Range(-2, 2),35), Quaternion.identity);
+        GameObject Enemy = Instantiate(spawnOrder[0], new Vector3(Random.Range(-2f, 2f),Random.Range(-2f, 2f),35f), Quaternion.identity);
         currentSpawned.Add(Enemy);
         spawnOrder.RemoveAt(0);
     }

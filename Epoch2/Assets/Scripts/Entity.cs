@@ -13,6 +13,7 @@ public class Entity : MonoBehaviour
     }
 
     protected virtual void FixedUpdate() {
+        if (GameManager.Singleton.gameState != GameState.Running) return;
         if (Player.Singleton!=null && canLockOn) {
             Player.Singleton.TryLockOn(this);
         }

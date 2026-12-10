@@ -21,6 +21,7 @@ public class LevelManager : MonoBehaviour
 
     public void NextLevel() {
         if (nextLevel=="") {
+            GameManager.Singleton.NewGame();
             MainMenu(); // go to titlescreen
             return;
         };

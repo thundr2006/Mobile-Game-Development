@@ -22,12 +22,12 @@ public class FloaterEnemy : Enemy
         base.FixedUpdate();
         TryNewPosition();
 
-        if (transform.position.z > 5) {
+        if (transform.position.z > 5f) {
             transform.position += velocity * Time.fixedDeltaTime; 
         }
 
         //move to random place on screen
-        Vector2 currentPosition = Vector2.Lerp(beforeGoalPosition,goalPosition, Mathf.Min(1,(Time.time-lastMoveTime)/2));
+        Vector2 currentPosition = Vector2.Lerp(beforeGoalPosition,goalPosition, Mathf.Min(1f,(Time.time-lastMoveTime)/2f));
         transform.position = new Vector3(currentPosition.x, currentPosition.y, transform.position.z);
 
         TryShoot();

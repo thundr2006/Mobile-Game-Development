@@ -6415,7 +6415,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.5, z: 0.3}
+  m_Size: {x: 0.25, y: 0.25, z: 0.25}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3631671124291761337
 MonoBehaviour:
@@ -7301,7 +7301,7 @@ MonoBehaviour:
     projectileCooldown: 0
     hitscanCharge: 0
     hitscanMaxCharge: 6
-    hitscanChargeRegen: 0.5
+    hitscanChargeRegen: 1
   - prefab: {fileID: 8261344271971422059, guid: 03e31d88ace308d46a984cd33f321f3b, type: 3}
     attackType: 1
     projectileCooldown: 0

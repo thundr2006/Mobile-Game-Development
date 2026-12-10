@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6554732915609060627}
   - component: {fileID: 5238646025758525353}
   - component: {fileID: 8068982786592624934}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floater
   m_TagString: Untagged
   m_Icon: {fileID: 0}

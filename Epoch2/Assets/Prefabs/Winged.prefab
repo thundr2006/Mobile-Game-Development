@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3421459632718799007}
   - component: {fileID: 7260646069313559421}
   - component: {fileID: 6769395167778386995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Winged
   m_TagString: Untagged
   m_Icon: {fileID: 0}

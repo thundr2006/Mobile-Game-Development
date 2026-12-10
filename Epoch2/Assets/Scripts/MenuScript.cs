@@ -18,7 +18,13 @@ public class MenuScript : MonoBehaviour
     }
 
     public void Play() {
-        SceneManager.LoadScene("stage1-1", LoadSceneMode.Single);
+        string nextLevel = GameManager.Singleton.currentSave.level;
+        if (SceneUtility.GetBuildIndexByScenePath(nextLevel)==-1) {
+            // only load valid scenes!
+            GameManager.Singleton.NewGame();
+            nextLevel = GameManager.Singleton.currentSave.level;
+        }
+        SceneManager.LoadScene(nextLevel, LoadSceneMode.Single);
         GameManager.Singleton.gameState = GameState.Running; 
     }
     public void Settings() {
