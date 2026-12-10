@@ -126,7 +126,7 @@ public class Player : MonoBehaviour
     public IEnumerator VisualUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
         
-        if (GameManager.Singleton.currentSave.tiltControls==true && GravitySensor.current!=null) {
+        if (GameManager.Singleton.currentSave.tiltControls==true && GravitySensor.current && GravitySensor.current.enabled) {
             inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().x,0);
         }
         
@@ -214,7 +214,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (GameManager.Singleton.currentSave.tiltControls) {
+        if (GameManager.Singleton.currentSave.tiltControls && GravitySensor.current && !GravitySensor.current.enabled) {
             InputSystem.EnableDevice(GravitySensor.current);
         }
         cam.fieldOfView = GameManager.Singleton.currentSave.fov;
