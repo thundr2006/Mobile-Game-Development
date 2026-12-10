@@ -62,6 +62,11 @@ public class GameManager : MonoBehaviour
     public void ToggleTiltControls() {
         currentSave.tiltControls = !currentSave.tiltControls;
         tiltControlsImage.color = currentSave.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
+        if (currentSave.tiltControls) {
+            InputSystem.EnableDevice(GravitySensor.current);
+        } else {
+            InputSystem.DisableDevice(GravitySensor.current);
+        }
     }
 
     public void UpdateFOV() {
