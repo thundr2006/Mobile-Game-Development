@@ -19,7 +19,9 @@ public class LevelManager : MonoBehaviour
     }
 
     public void NextLevel() {
-        if (nextLevel=="") return;
+        if (nextLevel=="") {
+            nextLevel = "sceneMenu"; // go to titlescreen
+        };
         SceneManager.LoadScene(nextLevel, LoadSceneMode.Single);
         
         GameManager.Singleton.currentSave.level = nextLevel;
